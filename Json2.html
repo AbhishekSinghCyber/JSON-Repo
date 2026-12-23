@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // console.log('Website is loading');
+
+        // try{
+        //     let data = "{'name':'Ram'}";
+        //     let user = JSON.parse(data);
+        //     console.log(user.name);
+        // } catch (error){
+        //     console.log("Anything has been wrong with your code")
+        //     console.log(error.name, error.message)
+        // } finally {
+        //     console.log("Stop the loading spinner whether the data has been received or not.")
+        // }
+
+
+        // function buy(price){
+        //     try{
+        //         if (price <=0){
+        //             throw new Error("Price 0 ya 0 se kam nahi ho sakta...")
+        //         } else {
+        //             console.log("Order ho gaya Rs. " + price)
+        //         }
+        //     } catch(error){
+        //         console.warn("Error: ", error.message)
+        //     } finally{
+        //         console.warn("Mai to chalunga hi chaahe kuchh bhi ho jaye 😉")
+        //     }
+        // }
+
+        // buy(1000)
+
+        let product = {
+            name:"Phone",
+            brand:"Nokia",
+            price:19900
+        } 
+        
+        localStorage.setItem('myProduct', JSON.stringify(product));
+        let productStr = localStorage.getItem('myProduct');
+        console.log(productStr);
+        console.log(typeof(productStr))
+        
+        function getUser(serverData){
+            try{
+                let user = JSON.parse(serverData);
+                return user.name;
+            } catch(error){
+                console.log("Developer ke liye", error.message);
+                return "Guest User";//Crash ki jagah Backup plan
+            }
+        }
+        console.log(getUser(product))
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // Nested Object
+        // let product = {
+        //     name:"Headphne",
+        //     price:1999,
+        //     seller: {
+        //         name:"TechStar",
+        //         city:"Lucknow",
+        //         rating: 4.5
+        //     }
+        // };
+
+        // let productJson = JSON.stringify(product);
+        // console.log(productJson);
+
+        // let data = '{"name":"Headphne","price":1999,"seller":{"name":"TechStar","city":"Lucknow","rating":4.5}}';
+
+        // let newProduct = JSON.parse(data);
+        // console.log(newProduct.name, newProduct.seller);
+        // newProduct.seller.rating =5.5
+       
+        let data = '{"name":"iPhone","price":79999,"seller":{"name":"Apple Store","city":"Delhi","rating":4.9}}';
+
+        let newProductObject = JSON.parse(data);
+        console.log(newProductObject.price);
+        console.log(newProductObject.seller.name);
+        console.log(newProductObject.seller.rating);
+        
+        let product = {
+            name:"Headphone",
+            colors:["black","white","blue"]
+        };
+        console.log(product.colors[0]);//black
+        console.log(product.colors.length -1);//2
+        console.log(product.colors[product.colors.length]);//undefined
+    </script>
+</body>
+</html>

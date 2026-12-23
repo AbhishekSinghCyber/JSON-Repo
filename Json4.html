@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array of Objects</title>
+</head>
+<body>
+    <script>
+        // let products = [
+        //     {id:1,name:"Headphone", price:1999},
+        //     {id:2,name:"Phone", price:19990},
+        //     {id:3,name:"Laptop", price:70000},
+        //     {id:4,name:"CPU", price:40999},
+        //     {id:5,name:"T.V", price:27999}
+        // ];
+        // localStorage.setItem("Electronics",JSON.stringify(products))
+        // let ProductStr = localStorage.getItem('Electronics');
+        // console.log(ProductStr, typeof(ProductStr));
+        // // console.log(typeof(newProductStr));
+        // // let newProductObject = JSON.parse(localStorage.getItem('Electronics'))
+        // // console.log(newProductObject);
+        // // console.log(typeof(newProductObject));
+        // let newProductObject = JSON.parse(ProductStr);
+        // console.log(newProductObject);
+        // console.log(typeof(newProductObject))
+
+        // console.log(newProductObject[newProductObject.length -1].name);
+
+        // newProductObject.forEach((prod)=>{console.log(prod.name + " Rs. "+ prod.price)})
+
+
+        // // Meta Task
+        // console.log("")
+        // console.log("========Meta Task========")
+        // console.log(newProductObject[1].name);
+        // console.log(newProductObject[2].price);
+        // console.log(newProductObject.length)
+        
+
+        // STEP 5.4
+
+        // let myntraProduct = [
+        //     {id:1,name:"Headphone", colors:["Black", "White", "Pink"], price:1999, seller:{name:"Sam Infotech", city:"Lucknow"}},
+        //     {id:2,name:"Phone", colors:["Navy Blue","Silver", "Cyan", "Golden Yellow", "Blue"], price:19990, seller:{name:"PhoniTech", city:"Noida"}},
+        //     {id:3,name:"Laptop", colors:["Silver", "Black"], price:70000, seller:{name:"LapiTech", city:"Delhi"}},
+        //     {id:4,name:"CPU", colors:["Blue","Orange"], price:40999, seller:{name:"Lambor Tech", city:"Lucknow"}},
+        //     {id:5,name:"T.V", colors:["black"], price:27999, seller:{name:"Sambhav Infotech", city:"Vapi"}}
+        // ];
+        // // 5.4 task
+        // // console.log(myntraProduct[1].seller.name);
+        // // console.log(myntraProduct[0].seller.city);
+        // // new task
+        // console.log("====")
+        // // myntraProduct.forEach((takeItem)=>{
+        // //     console.log(takeItem.name + " is selling by "+ takeItem.seller.name + " ("+ takeItem.seller.city + ")")
+        // // });
+
+        // // Adding Colors Array
+        // console.log("=Adding colors array===")
+        // console.log('')
+        // // Printing 2nd color of 1st object/product
+        // console.log(myntraProduct[0].colors[1]);
+
+        // myntraProduct.forEach((take)=>{          console.log(take.name + " is available in colors : " + take.colors.join(", "))
+        // })
+
+        // let myJson = JSON.stringify(myntraProduct);
+        // localStorage.setItem("Myntra Product", myJson)
+        // Now get back data from localstorage
+        let getBack = localStorage.getItem('Myntra Product')
+        // console.log(typeof(myJson), typeof(getBack)) 
+        // Now converting string to Object
+        let myNewObject = JSON.parse(getBack);  
+// findout cheap product less than 30000
+        console.log("Cheap....")
+        let cheapProduct = myNewObject.filter((cheap) =>{
+            return cheap.price <30000;
+        });
+        cheapProduct.forEach((show)=>{
+            console.log(show.name + "  Price is : " +show.price);
+        });
+
+        console.log("Lucknow Seller...........")
+        let LucknowSeller = myNewObject.filter((loc) => loc.seller.city ==="Lucknow");
+        console.log(LucknowSeller);
+        console.log('')
+        LucknowSeller.forEach((show)=>{
+            console.log(show.name + "  Price is : " +show.price);
+        });
+        console.log("Expensive.........")
+// findout expencive product greater than 20000
+        let expensiveProduct = myNewObject.filter((expensive)=>{
+            return expensive.price>20000;
+        })
+    
+        expensiveProduct.forEach((expensive)=>console.log(expensive))
+
+        // Adding new thing
+        myNewObject[0].seller.rating = 4.5
+        myNewObject[4].colors.push("white","red")
+        delete myNewObject[0].seller.rating
+        console.log(myNewObject);
+        myNewObject.forEach((discount)=>{
+            discount.price = discount.price - (discount.price * 10/100)
+        });
+
+        myNewObject.forEach((newKey)=>{
+            newKey.inStock = true;
+        });
+
+        myNewObject.forEach((seqNum, index) =>{
+            console.log((index + 1) + ". " + seqNum.name)
+        })
+
+
+        console.log("==Lucknow Seller===")
+        let lucknowProducts = myNewObject.filter((loopItem)=>loopItem.seller.city ==="Lucknow")
+        console.log(lucknowProducts)
+        console.log("Products above than 20 thousands Rs.")
+        let expensiveProd = myNewObject.filter((above20)=>above20.price>20000)
+        console.log(expensiveProd)
+        console.log("====Black Products===")
+        let BlackProducts = myNewObject.filter((blackP)=>{return blackP.colors.includes("Black")});
+        console.log(BlackProducts)
+    </script>
+</body>
+</html>
